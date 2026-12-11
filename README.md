@@ -173,8 +173,10 @@ Em Debug o app já abre com a conta de demonstração.
 dotnet test
 ```
 
-Os testes de integração rodam contra emuladores reais: **MinIO** para o S3 e **Azurite** para o Azure, iniciados pelo
-Testcontainers quando há Docker. Sem Docker, eles são pulados. O Azure também pode ser testado com um Azurite local:
+Os testes de integração rodam contra emuladores reais: **Azurite** para o Azure e **MinIO** para o S3, iniciados pelo
+Testcontainers quando há Docker; sem Docker, eles são pulados. A imagem oficial do MinIO saiu do Docker Hub, então os
+testes de S3 estão sendo pulados até a troca por outro emulador. O Azure também pode ser testado com um Azurite local
+(é o que o CI faz, com `build/start-azurite.ps1`):
 
 ```powershell
 npx azurite-blob --inMemoryPersistence --skipApiVersionCheck

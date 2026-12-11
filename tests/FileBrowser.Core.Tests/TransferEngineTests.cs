@@ -277,11 +277,14 @@ public sealed class TransferEngineTests : IAsyncDisposable
         Assert.Equal(TransferState.Queued, saved.State);
         Assert.Equal([1], saved.CompletedParts);
 
+        // O primeiro motor pode ter tentado a parte 2 de novo antes de fechar (o cancelamento do teste corre com o
+        // do motor); o que importa é que, ao reabrir, só as partes não concluídas são enviadas.
+        sent.Clear();
         var second = await StartEngineAsync();
         await second.WhenIdleAsync(Ct);
 
         Assert.Equal(TransferState.Completed, second.Get(job.Id)!.State);
-        Assert.Equal([1, 2, 3], sent.Order());
+        Assert.Equal([2, 3], sent.Order());
         Assert.Equal(File.ReadAllBytes(path), await RemoteBytesAsync(_a, "bucket", "reinicio.bin"));
     }
 

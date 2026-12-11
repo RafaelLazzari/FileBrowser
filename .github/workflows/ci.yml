@@ -14,20 +14,24 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Linux roda também os testes de integração com MinIO (Docker disponível no runner).
-        # Windows valida build e testes de UI headless na plataforma principal; os testes de MinIO são pulados lá.
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     env:
       DOTNET_NOLOGO: true
       DOTNET_CLI_TELEMETRY_OPTOUT: true
-      FILEBROWSER_REQUIRE_DOCKER: ${{ matrix.os == 'ubuntu-latest' && 'true' || 'false' }}
+      # Azure: Azurite iniciado pelo build/start-azurite.ps1. S3: os testes com MinIO são pulados quando a imagem não
+      # está disponível (a imagem oficial saiu do Docker Hub).
+      FILEBROWSER_AZURITE_CONNECTION: UseDevelopmentStorage=true
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
 
       - name: Restore
         run: dotnet restore
@@ -36,7 +40,11 @@ jobs:
         run: dotnet build --no-restore -c Release
 
       - name: Test
-        run: dotnet test --no-build -c Release --results-directory TestResults
+        shell: pwsh
+        run: |
+          ./build/start-azurite.ps1
+          dotnet test --no-build -c Release --results-directory TestResults
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
       - name: Publicar resultados e screenshot
         if: always()

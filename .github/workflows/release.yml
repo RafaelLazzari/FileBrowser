@@ -31,14 +31,7 @@ jobs:
         env:
           FILEBROWSER_AZURITE_CONNECTION: UseDevelopmentStorage=true
         run: |
-          npm install --global azurite@3.35.0
-          # O Azurite precisa rodar no mesmo passo dos testes.
-          Start-Process -FilePath cmd.exe -WindowStyle Hidden -ArgumentList '/c', 'azurite-blob --inMemoryPersistence --skipApiVersionCheck --blobHost 127.0.0.1 --blobPort 10000 > azurite.log 2>&1'
-          $ready = $false
-          for ($i = 0; $i -lt 60 -and -not $ready; $i++) {
-            try { $c = [Net.Sockets.TcpClient]::new('127.0.0.1', 10000); $c.Dispose(); $ready = $true } catch { Start-Sleep -Seconds 1 }
-          }
-          if (-not $ready) { Get-Content azurite.log -ErrorAction SilentlyContinue; throw 'O Azurite não iniciou.' }
+          ./build/start-azurite.ps1
           dotnet test -c Release
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
 

@@ -240,13 +240,18 @@ public static class TransferPlanner
     /// Caminho local para um caminho relativo vindo do storage, sempre dentro de <paramref name="root"/>: caracteres
     /// inválidos viram "_" e segmentos "." / ".." não sobem de pasta.
     /// </summary>
+    /// <summary>
+    /// Caracteres proibidos em nomes de arquivo no Windows. São trocados em qualquer sistema, para que o mesmo download
+    /// gere os mesmos nomes e continue válido se a pasta for copiada para o Windows ou um compartilhamento NTFS.
+    /// </summary>
+    private const string WindowsInvalidFileNameChars = "\"<>|:*?\\/";
+
     public static string ToSafeLocalPath(string root, string relative)
     {
         ArgumentNullException.ThrowIfNull(relative);
-        var invalid = Path.GetInvalidFileNameChars();
         var segments = relative.Split('/', StringSplitOptions.RemoveEmptyEntries).Select(segment =>
         {
-            var clean = new string(segment.Select(c => invalid.Contains(c) || c == '\\' || c == ':' ? '_' : c).ToArray()).TrimEnd(' ', '.');
+            var clean = new string(segment.Select(c => c < 32 || WindowsInvalidFileNameChars.Contains(c) ? '_' : c).ToArray()).TrimEnd(' ', '.');
             return clean is "" or "." or ".." ? "_" : clean;
         });
         var full = Path.GetFullPath(Path.Combine([root, .. segments]));
