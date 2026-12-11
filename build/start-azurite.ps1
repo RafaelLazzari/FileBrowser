@@ -19,7 +19,8 @@ if ($IsWindows) {
     Start-Process -FilePath cmd.exe -WindowStyle Hidden -ArgumentList '/c', "azurite-blob $arguments > `"$log`" 2>&1"
 }
 else {
-    Start-Process -FilePath sh -ArgumentList '-c', "nohup azurite-blob $arguments > '$log' 2>&1 &"
+    # Chamada direta: o "&" dentro do sh deixa o Azurite em segundo plano e o sh retorna na hora.
+    sh -c "nohup azurite-blob $arguments > '$log' 2>&1 &"
 }
 
 for ($i = 0; $i -lt 60; $i++) {
