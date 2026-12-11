@@ -1,0 +1,63 @@
+name: Release
+
+# Uma tag v1.2.3 gera o instalador do Windows e publica uma release no GitHub. O app instalado consulta as releases
+# deste repositório (FileBrowserUpdateUrl) em Ajuda → Verificar atualizações.
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Azurite (emulador do Azure Blob para os testes de integração)
+        shell: pwsh
+        run: |
+          npm install --global azurite@3.35.0
+          Start-Process -FilePath azurite-blob -ArgumentList '--inMemoryPersistence','--skipApiVersionCheck','--blobHost','127.0.0.1','--blobPort','10000' -WindowStyle Hidden
+          Start-Sleep -Seconds 5
+
+      - name: Testes
+        env:
+          FILEBROWSER_AZURITE_CONNECTION: UseDevelopmentStorage=true
+        run: dotnet test -c Release
+
+      - name: Versão a partir da tag
+        id: version
+        shell: pwsh
+        run: echo "value=$('${{ github.ref_name }}'.TrimStart('v'))" >> $env:GITHUB_OUTPUT
+
+      - name: Releases anteriores (para gerar pacotes delta)
+        # Na primeira release ainda não há nada para baixar.
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          dotnet tool restore
+          dotnet vpk download github --repoUrl "https://github.com/${{ github.repository }}" --outputDir artifacts/installer --token "${{ secrets.GITHUB_TOKEN }}"
+
+      - name: Empacotar
+        shell: pwsh
+        run: ./build/package.ps1 -Version ${{ steps.version.outputs.value }} -UpdateUrl "https://github.com/${{ github.repository }}"
+
+      - name: Publicar release
+        shell: pwsh
+        run: >
+          dotnet vpk upload github --repoUrl "https://github.com/${{ github.repository }}" --outputDir artifacts/installer
+          --publish --releaseName "FileBrowser ${{ steps.version.outputs.value }}" --tag ${{ github.ref_name }}
+          --token "${{ secrets.GITHUB_TOKEN }}"

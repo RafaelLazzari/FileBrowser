@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Provedor em memória: dados de demonstração para o spike de UI e referência para os testes de contrato. -->
+  <ItemGroup>
+    <ProjectReference Include="..\FileBrowser.Core\FileBrowser.Core.csproj" />
+  </ItemGroup>
+</Project>

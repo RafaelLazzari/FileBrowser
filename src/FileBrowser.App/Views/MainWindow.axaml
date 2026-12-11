@@ -1,0 +1,564 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:FileBrowser.Presentation.ViewModels"
+        xmlns:core="using:FileBrowser.Core.Abstractions"
+        xmlns:local="using:FileBrowser.App.Views"
+        xmlns:l="using:FileBrowser.App.Localization"
+        x:Class="FileBrowser.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="FileBrowser"
+        Width="1280" Height="800" MinWidth="800" MinHeight="500"
+        WindowStartupLocation="CenterScreen">
+
+  <Window.KeyBindings>
+    <KeyBinding Gesture="Ctrl+Alt+N" Command="{Binding AddAccountCommand}" />
+    <KeyBinding Gesture="F5" Command="{Binding Explorer.RefreshCommand}" />
+    <KeyBinding Gesture="Ctrl+Shift+N" Command="{Binding Explorer.NewFolderCommand}" />
+    <KeyBinding Gesture="Ctrl+U" Command="{Binding UploadFilesCommand}" />
+    <KeyBinding Gesture="Ctrl+D" Command="{Binding DownloadCommand}" />
+    <KeyBinding Gesture="Ctrl+F" Command="{Binding SearchCommand}" />
+    <KeyBinding Gesture="F1" Command="{Binding ShortcutsCommand}" />
+    <KeyBinding Gesture="Ctrl+L" Command="{Binding ShareUrlsCommand}" />
+  </Window.KeyBindings>
+
+  <Window.Styles>
+    <Style Selector="Button.expander">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Width" Value="18" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.crumb">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Padding" Value="4,2" />
+    </Style>
+    <Style Selector="Button.link">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Foreground" Value="{DynamicResource SystemAccentColor}" />
+    </Style>
+    <Style Selector="Border.divider">
+      <Setter Property="Width" Value="1" />
+      <Setter Property="Margin" Value="6,4" />
+      <Setter Property="Background" Value="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+    </Style>
+    <Style Selector="Button.tool">
+      <Setter Property="Padding" Value="8,4" />
+    </Style>
+    <Style Selector="TreeViewItem">
+      <Setter Property="IsExpanded" Value="True" />
+    </Style>
+    <Style Selector="PathIcon">
+      <Setter Property="Width" Value="16" />
+      <Setter Property="Height" Value="16" />
+    </Style>
+    <Style Selector="TabControl > TabItem">
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="MinHeight" Value="34" />
+      <Setter Property="Padding" Value="12,0" />
+    </Style>
+    <Style Selector="TextBlock.placeholder">
+      <Setter Property="Margin" Value="12" />
+      <Setter Property="Opacity" Value="0.6" />
+    </Style>
+  </Window.Styles>
+
+  <Grid RowDefinitions="Auto,*,4,220,Auto">
+
+    <!-- Menu -->
+    <Menu Grid.Row="0">
+      <MenuItem Header="{l:Tr '_Contas'}">
+        <MenuItem Header="{l:Tr '_Adicionar conta…'}" Command="{Binding AddAccountCommand}" InputGesture="Ctrl+Alt+N" />
+        <MenuItem Header="{l:Tr '_Editar conta…'}" Command="{Binding EditAccountCommand}" />
+        <MenuItem Header="{l:Tr '_Remover conta'}" Command="{Binding RemoveAccountCommand}" />
+        <Separator />
+        <MenuItem Header="{l:Tr '_Sair'}" Click="OnExitClick" />
+      </MenuItem>
+      <MenuItem Header="{l:Tr '_Buckets'}">
+        <MenuItem Header="{l:Tr '_Adicionar bucket existente…'}" Command="{Binding AddExistingContainerCommand}" />
+        <MenuItem Header="{l:Tr '_Remover da lista'}" Command="{Binding RemovePinnedContainerCommand}" />
+        <MenuItem Header="{l:Tr '_Atualizar lista'}" Command="{Binding RefreshAccountCommand}" />
+        <Separator />
+        <MenuItem Header="{l:Tr '_Configuração do bucket (somente leitura)…'}" Command="{Binding ContainerConfigurationCommand}" />
+      </MenuItem>
+      <MenuItem Header="{l:Tr '_Arquivos'}">
+        <MenuItem Header="{l:Tr '_Nova pasta…'}" Command="{Binding Explorer.NewFolderCommand}" InputGesture="Ctrl+Shift+N" />
+        <MenuItem Header="{l:Tr '_Renomear…'}" Command="{Binding Explorer.RenameCommand}" InputGesture="F2" />
+        <MenuItem Header="{l:Tr 'E_xcluir'}" Command="{Binding Explorer.DeleteCommand}" InputGesture="Delete" />
+        <Separator />
+        <MenuItem Header="{l:Tr 'Copiar _chave'}" Command="{Binding Explorer.CopyKeyCommand}" />
+        <MenuItem Header="{l:Tr 'Copiar _URL'}" Command="{Binding Explorer.CopyUrlCommand}" />
+        <Separator />
+        <MenuItem Header="{l:Tr 'A_tualizar'}" Command="{Binding Explorer.RefreshCommand}" InputGesture="F5" />
+        <Separator />
+        <MenuItem Header="{l:Tr '_Enviar arquivos…'}" Command="{Binding UploadFilesCommand}" InputGesture="Ctrl+U" />
+        <MenuItem Header="{l:Tr 'Enviar _pasta…'}" Command="{Binding UploadFolderCommand}" />
+        <MenuItem Header="{l:Tr '_Baixar…'}" Command="{Binding DownloadCommand}" InputGesture="Ctrl+D" />
+        <Separator />
+        <MenuItem Header="{l:Tr 'C_opiar'}" Command="{Binding CopyItemsCommand}" InputGesture="Ctrl+C" />
+        <MenuItem Header="{l:Tr 'Reco_rtar'}" Command="{Binding CutItemsCommand}" InputGesture="Ctrl+X" />
+        <MenuItem Header="{l:Tr 'Co_lar aqui'}" Command="{Binding PasteCommand}" InputGesture="Ctrl+V" />
+        <Separator />
+        <MenuItem Header="{l:Tr 'Gerar URLs de _compartilhamento…'}" Command="{Binding ShareUrlsCommand}" InputGesture="Ctrl+L" />
+        <MenuItem Header="{l:Tr 'Alterar c_lasse de armazenamento…'}" Command="{Binding ChangeStorageClassCommand}" />
+        <MenuItem Header="{l:Tr 'Alterar criptogra_fia…'}" Command="{Binding ChangeEncryptionCommand}" />
+        <MenuItem Header="{l:Tr 'Restaurar do _Glacier…'}" Command="{Binding RestoreArchivedCommand}" />
+        <Separator />
+        <MenuItem Header="{l:Tr '_Buscar…'}" Command="{Binding SearchCommand}" InputGesture="Ctrl+F" />
+        <MenuItem Header="{l:Tr 'E_xportar lista para CSV…'}" Command="{Binding ExportCsvCommand}" />
+      </MenuItem>
+      <MenuItem Header="{l:Tr 'Fe_rramentas'}">
+        <MenuItem Header="{l:Tr '_Sincronizar pasta…'}" Command="{Binding FolderSyncCommand}" />
+        <MenuItem Header="{l:Tr '_Uploads incompletos neste bucket…'}" Command="{Binding IncompleteUploadsCommand}" />
+        <Separator />
+        <MenuItem Header="{l:Tr '_Opções…'}" Command="{Binding OptionsCommand}" />
+        <MenuItem Header="{l:Tr '_Tema'}">
+          <MenuItem Header="{l:Tr 'Igual ao _sistema'}" Command="{Binding SetThemeCommand}" CommandParameter="System" ToggleType="Radio" IsChecked="{Binding IsSystemTheme, Mode=OneWay}" />
+          <MenuItem Header="{l:Tr '_Claro'}" Command="{Binding SetThemeCommand}" CommandParameter="Light" ToggleType="Radio" IsChecked="{Binding IsLightTheme, Mode=OneWay}" />
+          <MenuItem Header="{l:Tr '_Escuro'}" Command="{Binding SetThemeCommand}" CommandParameter="Dark" ToggleType="Radio" IsChecked="{Binding IsDarkTheme, Mode=OneWay}" />
+        </MenuItem>
+        <MenuItem Header="{l:Tr '_Idioma'}">
+          <MenuItem Header="Português (Brasil)" Command="{Binding SetLanguageCommand}" CommandParameter="pt-BR" ToggleType="Radio" IsChecked="{x:Static vm:MainWindowViewModel.IsPortuguese}" />
+          <MenuItem Header="English" Command="{Binding SetLanguageCommand}" CommandParameter="en" ToggleType="Radio" IsChecked="{x:Static vm:MainWindowViewModel.IsEnglish}" />
+        </MenuItem>
+      </MenuItem>
+      <MenuItem Header="{l:Tr 'Aj_uda'}">
+        <MenuItem Header="{l:Tr '_Atalhos de teclado'}" Command="{Binding ShortcutsCommand}" InputGesture="F1" />
+        <Separator />
+        <MenuItem Header="{l:Tr '_Verificar atualizações…'}" Command="{Binding CheckUpdatesCommand}" />
+        <MenuItem Header="{l:Tr '_Sobre o FileBrowser'}" Command="{Binding AboutCommand}" />
+      </MenuItem>
+    </Menu>
+
+    <!-- Área principal: containers | árvore -->
+    <Grid Grid.Row="1" ColumnDefinitions="300,4,*">
+
+      <!-- Painel esquerdo: contas e buckets -->
+      <DockPanel Grid.Column="0" Margin="6,6,0,0">
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="4,0,0,6">
+          <TextBlock Text="{l:Tr 'CONTAS E BUCKETS'}" FontWeight="SemiBold" Opacity="0.7" VerticalAlignment="Center" />
+          <Button Grid.Column="1" Classes="tool" Content="{l:Tr '+ Conta'}" Command="{Binding AddAccountCommand}" ToolTip.Tip="{l:Tr 'Adicionar conta (Ctrl+Alt+N)'}" />
+        </Grid>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="4" Margin="0,0,0,6">
+          <Button Classes="tool" Content="{l:Tr 'Adicionar bucket'}" Command="{Binding AddExistingContainerCommand}"
+                  ToolTip.Tip="{l:Tr 'Adiciona à conta um bucket que já existe. Nada é criado na nuvem.'}" />
+          <Button Classes="tool" Content="{l:Tr 'Remover da lista'}" Command="{Binding RemovePinnedContainerCommand}"
+                  ToolTip.Tip="{l:Tr 'Tira o bucket da lista desta conta. O bucket na nuvem não é alterado.'}" />
+          <Button Classes="tool" Content="⟳" Command="{Binding RefreshAccountCommand}" ToolTip.Tip="{l:Tr 'Atualizar lista de buckets'}" AutomationProperties.Name="{l:Tr 'Atualizar lista de buckets'}" />
+        </StackPanel>
+        <TextBox DockPanel.Dock="Top" Text="{Binding ContainerFilter}" Margin="0,0,0,6" PlaceholderText="{l:Tr 'Filtrar buckets…'}" />
+
+        <TreeView x:Name="AccountsTree"
+                  ItemsSource="{Binding Accounts}"
+                  SelectedItem="{Binding SelectedNavigationItem}">
+          <TreeView.ContextMenu>
+            <ContextMenu>
+              <MenuItem Header="{l:Tr 'Adicionar bucket existente…'}" Command="{Binding AddExistingContainerCommand}" />
+              <MenuItem Header="{l:Tr 'Remover da lista'}" Command="{Binding RemovePinnedContainerCommand}" />
+              <MenuItem Header="{l:Tr 'Atualizar lista'}" Command="{Binding RefreshAccountCommand}" />
+              <Separator />
+              <MenuItem Header="{l:Tr 'Adicionar conta…'}" Command="{Binding AddAccountCommand}" />
+              <MenuItem Header="{l:Tr 'Editar conta…'}" Command="{Binding EditAccountCommand}" />
+              <MenuItem Header="{l:Tr 'Remover conta'}" Command="{Binding RemoveAccountCommand}" />
+            </ContextMenu>
+          </TreeView.ContextMenu>
+          <TreeView.DataTemplates>
+            <TreeDataTemplate DataType="vm:AccountNodeViewModel" ItemsSource="{Binding Containers}">
+              <StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <PathIcon Data="{StaticResource IconAccount}" Foreground="{StaticResource ContainerBrush}" />
+                  <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                </StackPanel>
+                <TextBlock Text="{Binding ErrorText}" IsVisible="{Binding ErrorText, Converter={x:Static ObjectConverters.IsNotNull}}"
+                           Foreground="IndianRed" FontSize="12" TextWrapping="Wrap" MaxWidth="240" />
+              </StackPanel>
+            </TreeDataTemplate>
+            <DataTemplate DataType="vm:ContainerNodeViewModel">
+              <StackPanel Orientation="Horizontal" Spacing="6" ToolTip.Tip="{Binding Region}">
+                <PathIcon Data="{StaticResource IconContainer}" Foreground="{StaticResource ContainerBrush}" Width="14" Height="14" />
+                <TextBlock Text="{Binding Name}" />
+              </StackPanel>
+            </DataTemplate>
+          </TreeView.DataTemplates>
+        </TreeView>
+      </DockPanel>
+
+      <GridSplitter Grid.Column="1" ResizeDirection="Columns" />
+
+      <!-- Painel direito: breadcrumb, barra de ferramentas e árvore-grade -->
+      <DockPanel Grid.Column="2" Margin="0,6,6,0">
+
+        <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding Explorer.Breadcrumb}" Margin="0,0,0,4">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Orientation="Horizontal" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:BreadcrumbSegment">
+              <StackPanel Orientation="Horizontal">
+                <Button Classes="crumb" Content="{Binding Name}" Tag="{Binding Prefix}" Click="OnBreadcrumbClick" />
+                <TextBlock Text="›" VerticalAlignment="Center" Opacity="0.5" />
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,200" Margin="0,0,0,6">
+          <WrapPanel Orientation="Horizontal" ItemSpacing="4" LineSpacing="4" Margin="0,0,8,0">
+            <Button Classes="tool" Content="{l:Tr '⬆ Acima'}" Command="{Binding Explorer.UpCommand}" ToolTip.Tip="{l:Tr 'Pasta acima (Backspace)'}" />
+            <Button Classes="tool" Content="⟳" Command="{Binding Explorer.RefreshCommand}" ToolTip.Tip="{l:Tr 'Atualizar (F5)'}" AutomationProperties.Name="{l:Tr 'Atualizar pasta'}" />
+            <ToggleButton Classes="tool" Content="☰ Flat" IsChecked="{Binding Explorer.IsFlat}"
+                          ToolTip.Tip="{l:Tr 'Lista todas as chaves abaixo da pasta atual, sem hierarquia'}" />
+            <Border Classes="divider" />
+            <Button Classes="tool" Content="{l:Tr 'Nova pasta'}" Command="{Binding Explorer.NewFolderCommand}" ToolTip.Tip="Ctrl+Shift+N" />
+            <Button Classes="tool" Content="{l:Tr 'Renomear'}" Command="{Binding Explorer.RenameCommand}" ToolTip.Tip="F2" />
+            <Button Classes="tool" Content="{l:Tr 'Excluir'}" Command="{Binding Explorer.DeleteCommand}" ToolTip.Tip="Delete" />
+            <Border Classes="divider" />
+            <Button Classes="tool" Content="{l:Tr '↑ Enviar'}" Command="{Binding UploadFilesCommand}"
+                    ToolTip.Tip="{l:Tr 'Enviar arquivos para a pasta atual (Ctrl+U). Também é possível arrastar arquivos e pastas para a lista.'}" />
+            <Button Classes="tool" Content="{l:Tr '↑ Pasta'}" Command="{Binding UploadFolderCommand}" ToolTip.Tip="{l:Tr 'Enviar uma pasta inteira'}" />
+            <Button Classes="tool" Content="{l:Tr '↓ Baixar'}" Command="{Binding DownloadCommand}" ToolTip.Tip="{l:Tr 'Baixar a seleção (Ctrl+D)'}" />
+            <Button Classes="tool" Content="🔗 URL" Command="{Binding ShareUrlsCommand}" ToolTip.Tip="{l:Tr 'Gerar URL de compartilhamento (Ctrl+L)'}" />
+            <Button Classes="tool" Content="{l:Tr '🔍 Buscar'}" Command="{Binding SearchCommand}" ToolTip.Tip="{l:Tr 'Busca recursiva nesta pasta (Ctrl+F)'}" />
+            <Button Classes="tool" Content="{l:Tr 'Colar'}" Command="{Binding PasteCommand}"
+                    ToolTip.Tip="{l:Tr 'Colar aqui os itens copiados/recortados (Ctrl+V) — pode ser outro bucket ou outra conta'}" />
+            <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsPreparingTransfer}" Width="60" VerticalAlignment="Center" />
+            <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsWorking}" Width="60" VerticalAlignment="Center" />
+          </WrapPanel>
+          <TextBox Grid.Column="1" Text="{Binding Explorer.FilterText}" PlaceholderText="{l:Tr 'Filtrar nesta pasta…'}" VerticalAlignment="Top" />
+        </Grid>
+
+        <DataGrid x:Name="ItemsGrid"
+                  ItemsSource="{Binding Explorer.Rows}"
+                  SelectedItem="{Binding Explorer.SelectedRow}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserSortColumns="True"
+                  CanUserResizeColumns="True"
+                  CanUserReorderColumns="True"
+                  SelectionMode="Extended"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="None"
+                  RowHeight="26"
+                  Sorting="OnGridSorting"
+                  SelectionChanged="OnGridSelectionChanged"
+                  DragDrop.AllowDrop="True"
+                  DoubleTapped="OnGridDoubleTapped"
+                  KeyDown="OnGridKeyDown">
+          <DataGrid.ContextMenu>
+            <ContextMenu>
+              <MenuItem Header="{l:Tr 'Nova pasta…'}" Command="{Binding Explorer.NewFolderCommand}" InputGesture="Ctrl+Shift+N" />
+              <MenuItem Header="{l:Tr 'Renomear…'}" Command="{Binding Explorer.RenameCommand}" InputGesture="F2" />
+              <MenuItem Header="{l:Tr 'Excluir'}" Command="{Binding Explorer.DeleteCommand}" InputGesture="Delete" />
+              <Separator />
+              <MenuItem Header="{l:Tr 'Baixar…'}" Command="{Binding DownloadCommand}" InputGesture="Ctrl+D" />
+              <MenuItem Header="{l:Tr 'Enviar arquivos…'}" Command="{Binding UploadFilesCommand}" InputGesture="Ctrl+U" />
+              <Separator />
+              <MenuItem Header="{l:Tr 'Copiar'}" Command="{Binding CopyItemsCommand}" InputGesture="Ctrl+C" />
+              <MenuItem Header="{l:Tr 'Recortar'}" Command="{Binding CutItemsCommand}" InputGesture="Ctrl+X" />
+              <MenuItem Header="{l:Tr 'Colar aqui'}" Command="{Binding PasteCommand}" InputGesture="Ctrl+V" />
+              <Separator />
+              <MenuItem Header="{l:Tr 'Copiar chave'}" Command="{Binding Explorer.CopyKeyCommand}" />
+              <MenuItem Header="{l:Tr 'Copiar URL'}" Command="{Binding Explorer.CopyUrlCommand}" />
+              <MenuItem Header="{l:Tr 'Gerar URL de compartilhamento…'}" Command="{Binding ShareUrlsCommand}" InputGesture="Ctrl+L" />
+              <Separator />
+              <MenuItem Header="{l:Tr 'Alterar classe de armazenamento…'}" Command="{Binding ChangeStorageClassCommand}" />
+              <MenuItem Header="{l:Tr 'Alterar criptografia…'}" Command="{Binding ChangeEncryptionCommand}" />
+              <MenuItem Header="{l:Tr 'Restaurar do Glacier…'}" Command="{Binding RestoreArchivedCommand}" />
+              <Separator />
+              <MenuItem Header="{l:Tr 'Atualizar'}" Command="{Binding Explorer.RefreshCommand}" InputGesture="F5" />
+            </ContextMenu>
+          </DataGrid.ContextMenu>
+          <DataGrid.Columns>
+            <DataGridTemplateColumn Header="{l:Tr 'Nome'}" Width="*" MinWidth="200" SortMemberPath="Name">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate x:DataType="vm:TreeRowViewModel">
+                  <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                    <Border Width="{Binding IndentWidth}" />
+                    <Panel Width="18">
+                      <Button Classes="expander" Content="{Binding ExpanderGlyph}" AutomationProperties.Name="{Binding ExpanderName}" IsVisible="{Binding IsFolder}" Click="OnExpanderClick" />
+                    </Panel>
+                    <Panel VerticalAlignment="Center" IsVisible="{Binding !IsLoadMore}">
+                      <PathIcon Data="{StaticResource IconFolder}" Foreground="{StaticResource FolderBrush}" IsVisible="{Binding IsFolder}" />
+                      <PathIcon Data="{StaticResource IconFile}" Foreground="{StaticResource FileBrush}" IsVisible="{Binding IsFile}" />
+                    </Panel>
+                    <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center" IsVisible="{Binding !IsLoadMore}" />
+                    <Button Classes="link" Content="{Binding DisplayName}" IsVisible="{Binding IsLoadMore}" Click="OnLoadMoreClick" />
+                    <TextBlock Text="⏳" IsVisible="{Binding IsLoading}" VerticalAlignment="Center" />
+                  </StackPanel>
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Header="{l:Tr 'Tamanho'}" Width="110" SortMemberPath="Size">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate x:DataType="vm:TreeRowViewModel">
+                  <TextBlock Text="{Binding SizeText}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Header="{l:Tr 'Modificado'}" Width="150" SortMemberPath="Modified">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate x:DataType="vm:TreeRowViewModel">
+                  <TextBlock Text="{Binding ModifiedText}" VerticalAlignment="Center" Margin="8,0" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Header="{l:Tr 'Classe'}" Width="120" SortMemberPath="StorageClass">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate x:DataType="vm:TreeRowViewModel">
+                  <TextBlock Text="{Binding StorageClass}" VerticalAlignment="Center" Margin="8,0" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+          </DataGrid.Columns>
+        </DataGrid>
+      </DockPanel>
+    </Grid>
+
+    <GridSplitter Grid.Row="2" ResizeDirection="Rows" />
+
+    <!-- Painel inferior: abas de detalhe -->
+    <TabControl Grid.Row="3" Margin="6,0" SelectedIndex="{Binding SelectedDetailTab}">
+      <TabItem Header="{Binding Transfers.HeaderText}">
+        <DockPanel>
+          <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" Margin="0,4">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+              <Button Classes="tool" Content="{l:Tr '⏸ Pausar'}" Command="{Binding Transfers.PauseCommand}" ToolTip.Tip="{l:Tr 'Pausar a seleção'}" />
+              <Button Classes="tool" Content="{l:Tr '▶ Retomar'}" Command="{Binding Transfers.ResumeCommand}" ToolTip.Tip="{l:Tr 'Retomar a seleção'}" />
+              <Button Classes="tool" Content="{l:Tr '↻ Repetir'}" Command="{Binding Transfers.RetryCommand}" ToolTip.Tip="{l:Tr 'Tentar de novo a seleção'}" />
+              <Button Classes="tool" Content="{l:Tr '✕ Cancelar'}" Command="{Binding Transfers.CancelCommand}" ToolTip.Tip="{l:Tr 'Cancelar a seleção (descarta o que foi enviado em partes)'}" />
+              <Border Classes="divider" />
+              <Button Classes="tool" Content="{l:Tr 'Pausar todas'}" Command="{Binding Transfers.PauseAllCommand}" />
+              <Button Classes="tool" Content="{l:Tr 'Retomar todas'}" Command="{Binding Transfers.ResumeAllCommand}" />
+              <Button Classes="tool" Content="{l:Tr 'Repetir falhas'}" Command="{Binding Transfers.RetryFailedCommand}" />
+              <Button Classes="tool" Content="{l:Tr 'Limpar concluídas'}" Command="{Binding Transfers.ClearFinishedCommand}" />
+            </StackPanel>
+            <TextBlock Grid.Column="1" Text="{Binding Transfers.Summary}" VerticalAlignment="Center" HorizontalAlignment="Right"
+                       Opacity="0.75" TextTrimming="CharacterEllipsis" Margin="12,0,4,0" />
+          </Grid>
+          <DataGrid x:Name="TransfersGrid" ItemsSource="{Binding Transfers.Items}" AutoGenerateColumns="False" IsReadOnly="True"
+                    SelectionMode="Extended" HeadersVisibility="Column" GridLinesVisibility="None" RowHeight="24"
+                    CanUserResizeColumns="True" SelectionChanged="OnTransfersSelectionChanged">
+            <DataGrid.ContextMenu>
+              <ContextMenu>
+                <MenuItem Header="{l:Tr 'Pausar'}" Command="{Binding Transfers.PauseCommand}" />
+                <MenuItem Header="{l:Tr 'Retomar'}" Command="{Binding Transfers.ResumeCommand}" />
+                <MenuItem Header="{l:Tr 'Tentar de novo'}" Command="{Binding Transfers.RetryCommand}" />
+                <MenuItem Header="{l:Tr 'Cancelar'}" Command="{Binding Transfers.CancelCommand}" />
+              </ContextMenu>
+            </DataGrid.ContextMenu>
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="{l:Tr 'Arquivo'}" Binding="{Binding Name}" Width="2*" x:DataType="vm:TransferItemViewModel" />
+              <DataGridTextColumn Header="{l:Tr 'Tipo'}" Binding="{Binding KindText}" Width="95" x:DataType="vm:TransferItemViewModel" />
+              <DataGridTextColumn Header="{l:Tr 'Tamanho'}" Binding="{Binding SizeText}" Width="90" x:DataType="vm:TransferItemViewModel" />
+              <DataGridTemplateColumn Header="{l:Tr 'Progresso'}" Width="190">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="vm:TransferItemViewModel">
+                    <Grid Margin="4,3">
+                      <ProgressBar Value="{Binding ProgressPercent}" Minimum="0" Maximum="100" MinHeight="16" />
+                      <TextBlock Text="{Binding ProgressText}" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="{l:Tr 'Situação'}" Width="2*">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="vm:TransferItemViewModel">
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="6,0" ToolTip.Tip="{Binding Error}">
+                      <TextBlock Text="{Binding StateText}" />
+                      <TextBlock Text="{Binding Error}" Foreground="IndianRed" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTextColumn Header="{l:Tr 'Origem'}" Binding="{Binding SourceText}" Width="2*" x:DataType="vm:TransferItemViewModel" />
+              <DataGridTextColumn Header="{l:Tr 'Destino'}" Binding="{Binding TargetText}" Width="2*" x:DataType="vm:TransferItemViewModel" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </DockPanel>
+      </TabItem>
+      <TabItem Header="{l:Tr 'Propriedades'}">
+        <ScrollViewer>
+          <ItemsControl ItemsSource="{Binding SelectedProperties}" Margin="8">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:PropertyLine">
+                <Grid ColumnDefinitions="200,*" Margin="0,2">
+                  <TextBlock Text="{Binding Name}" Opacity="0.7" />
+                  <SelectableTextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="{l:Tr 'Metadados'}">
+        <Panel>
+          <TextBlock Classes="placeholder" Text="{Binding Metadata.Message}" IsVisible="{Binding !Metadata.HasContent}" />
+          <DockPanel IsVisible="{Binding Metadata.HasContent}" Margin="8,4">
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="6" Margin="0,6,0,0">
+              <Button Content="{l:Tr 'Salvar metadados'}" Command="{Binding Metadata.SaveCommand}" Classes="accent" />
+              <Button Content="{l:Tr 'Descartar alterações'}" Command="{Binding Metadata.LoadCommand}" />
+              <ProgressBar IsIndeterminate="True" IsVisible="{Binding Metadata.IsBusy}" Width="60" />
+              <TextBlock Text="{l:Tr 'No S3, salvar copia o objeto sobre ele mesmo (classe e criptografia são mantidas).'}" Opacity="0.6" VerticalAlignment="Center" FontSize="12" />
+            </StackPanel>
+            <Grid ColumnDefinitions="420,16,*">
+              <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="4">
+                <TextBlock Text="Content-Type" VerticalAlignment="Center" />
+                <TextBox Grid.Column="1" Text="{Binding Metadata.ContentType}" />
+                <TextBlock Grid.Row="1" Text="Cache-Control" VerticalAlignment="Center" />
+                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Metadata.CacheControl}" PlaceholderText="{l:Tr 'ex.: max-age=3600'}" />
+                <TextBlock Grid.Row="2" Text="Content-Disposition" VerticalAlignment="Center" />
+                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Metadata.ContentDisposition}" PlaceholderText="ex.: attachment; filename=&quot;a.pdf&quot;" />
+                <TextBlock Grid.Row="3" Text="Content-Encoding" VerticalAlignment="Center" />
+                <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding Metadata.ContentEncoding}" PlaceholderText="{l:Tr 'ex.: gzip'}" />
+              </Grid>
+              <DockPanel Grid.Column="2">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8">
+                  <TextBlock Text="{l:Tr 'Metadados de usuário (x-amz-meta-*)'}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                  <Button Classes="tool" Content="{l:Tr '+ Adicionar'}" Command="{Binding Metadata.AddMetadataCommand}" />
+                </StackPanel>
+                <ScrollViewer>
+                  <ItemsControl ItemsSource="{Binding Metadata.UserMetadata}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:KeyValueRow">
+                        <Grid ColumnDefinitions="200,*,Auto" ColumnSpacing="4" Margin="0,2">
+                          <TextBox Text="{Binding Key}" />
+                          <TextBox Grid.Column="1" Text="{Binding Value}" />
+                          <Button Grid.Column="2" Classes="tool" Content="✕" ToolTip.Tip="{l:Tr 'Remover'}"
+                                  AutomationProperties.Name="{l:Tr 'Remover metadado'}"
+                                  Command="{Binding $parent[TabItem].((vm:MainWindowViewModel)DataContext).Metadata.RemoveMetadataCommand}" CommandParameter="{Binding}" />
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </ScrollViewer>
+              </DockPanel>
+            </Grid>
+          </DockPanel>
+        </Panel>
+      </TabItem>
+      <TabItem Header="Tags">
+        <Panel>
+          <TextBlock Classes="placeholder" Text="{Binding Tags.Message}" IsVisible="{Binding !Tags.HasContent}" />
+          <DockPanel IsVisible="{Binding Tags.HasContent}" Margin="8,4">
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="6" Margin="0,6,0,0">
+              <Button Content="{l:Tr 'Salvar tags'}" Command="{Binding Tags.SaveCommand}" Classes="accent" />
+              <Button Content="{l:Tr 'Descartar alterações'}" Command="{Binding Tags.LoadCommand}" />
+              <ProgressBar IsIndeterminate="True" IsVisible="{Binding Tags.IsBusy}" Width="60" />
+              <TextBlock Text="{l:Tr 'Até 10 tags; chave até 128 e valor até 256 caracteres.'}" Opacity="0.6" VerticalAlignment="Center" FontSize="12" />
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8">
+              <Button Classes="tool" Content="{l:Tr '+ Adicionar tag'}" Command="{Binding Tags.AddTagCommand}" />
+            </StackPanel>
+            <ScrollViewer>
+              <ItemsControl ItemsSource="{Binding Tags.Tags}" MaxWidth="900" HorizontalAlignment="Left">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:KeyValueRow">
+                    <Grid ColumnDefinitions="260,420,Auto" ColumnSpacing="4" Margin="0,2">
+                      <TextBox Text="{Binding Key}" />
+                      <TextBox Grid.Column="1" Text="{Binding Value}" />
+                      <Button Grid.Column="2" Classes="tool" Content="✕" ToolTip.Tip="{l:Tr 'Remover'}" AutomationProperties.Name="{l:Tr 'Remover tag'}"
+                              Command="{Binding $parent[TabItem].((vm:MainWindowViewModel)DataContext).Tags.RemoveTagCommand}" CommandParameter="{Binding}" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+          </DockPanel>
+        </Panel>
+      </TabItem>
+      <TabItem Header="{l:Tr 'Permissões'}">
+        <Panel>
+          <TextBlock Classes="placeholder" Text="{Binding Access.Message}" IsVisible="{Binding !Access.HasContent}" />
+          <DockPanel IsVisible="{Binding Access.HasContent}" Margin="8,4">
+            <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,6">
+              <TextBlock><Run Text="{l:Tr 'Proprietário: '}" /><Run Text="{Binding Access.Owner}" FontWeight="SemiBold" /></TextBlock>
+              <TextBlock Text="{Binding Access.Note}" IsVisible="{Binding Access.Note, Converter={x:Static ObjectConverters.IsNotNull}}" TextWrapping="Wrap" Foreground="#C77700" />
+              <TextBlock Text="{l:Tr 'Somente leitura. Permissões são administradas no console do provedor (política do bucket / IAM).'}" Opacity="0.6" FontSize="12" />
+            </StackPanel>
+            <DataGrid ItemsSource="{Binding Access.Grants}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="None">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="{l:Tr 'Quem'}" Binding="{Binding Grantee}" Width="2*" x:DataType="core:AccessGrant" />
+                <DataGridTextColumn Header="{l:Tr 'Tipo'}" Binding="{Binding GranteeType}" Width="*" x:DataType="core:AccessGrant" />
+                <DataGridTextColumn Header="{l:Tr 'Permissão'}" Binding="{Binding Permission}" Width="*" x:DataType="core:AccessGrant" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </DockPanel>
+        </Panel>
+      </TabItem>
+      <TabItem Header="Preview">
+        <Panel>
+          <TextBlock Classes="placeholder" Text="{Binding Preview.Message}" IsVisible="{Binding !Preview.HasContent}" />
+          <DockPanel IsVisible="{Binding Preview.HasContent}" Margin="8,4">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,4">
+              <TextBlock Text="{l:Tr 'Mostrar como'}" VerticalAlignment="Center" />
+              <ComboBox x:Name="PreviewModeBox" SelectedIndex="0" SelectionChanged="OnPreviewModeChanged" MinWidth="130">
+                <ComboBoxItem Content="{l:Tr 'Automático'}" />
+                <ComboBoxItem Content="{l:Tr 'Texto'}" />
+                <ComboBoxItem Content="{l:Tr 'Hexadecimal'}" />
+              </ComboBox>
+              <TextBlock Text="{Binding Preview.Info}" Opacity="0.7" VerticalAlignment="Center" />
+              <ProgressBar IsIndeterminate="True" IsVisible="{Binding Preview.IsBusy}" Width="60" />
+            </StackPanel>
+            <Panel>
+              <Image Source="{Binding Preview.ImageBytes, Converter={x:Static local:BitmapConverter.Instance}}" IsVisible="{Binding Preview.ShowImage}" Stretch="Uniform" StretchDirection="DownOnly" />
+              <TextBox Text="{Binding Preview.Text}" IsVisible="{Binding Preview.ShowText}" IsReadOnly="True" AcceptsReturn="True" TextWrapping="NoWrap"
+                       FontFamily="Cascadia Mono,Consolas,monospace" FontSize="12" ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+              <DataGrid x:Name="CsvGrid" IsVisible="{Binding Preview.ShowTable}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+                        CanUserResizeColumns="True" GridLinesVisibility="All" />
+            </Panel>
+          </DockPanel>
+        </Panel>
+      </TabItem>
+      <TabItem Header="{l:Tr 'Versões'}">
+        <Panel>
+          <TextBlock Classes="placeholder" Text="{Binding Versions.Message}" IsVisible="{Binding !Versions.HasContent}" />
+          <DockPanel IsVisible="{Binding Versions.HasContent}" Margin="8,4">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="6" Margin="0,0,0,4">
+              <Button Classes="tool" Content="{l:Tr 'Restaurar esta versão'}" Command="{Binding Versions.RestoreCommand}" />
+              <Button Classes="tool" Content="{l:Tr 'Baixar versão…'}" Command="{Binding Versions.DownloadVersionCommand}" />
+              <Button Classes="tool" Content="{l:Tr 'Apagar versão…'}" Command="{Binding Versions.DeleteVersionCommand}" />
+              <Button Classes="tool" Content="⟳" Command="{Binding Versions.LoadCommand}" ToolTip.Tip="{l:Tr 'Atualizar'}" AutomationProperties.Name="{l:Tr 'Atualizar versões'}" />
+              <TextBlock Text="{Binding Versions.Status}" Opacity="0.7" VerticalAlignment="Center" Margin="8,0" />
+              <ProgressBar IsIndeterminate="True" IsVisible="{Binding Versions.IsBusy}" Width="60" />
+            </StackPanel>
+            <DataGrid x:Name="VersionsGrid" ItemsSource="{Binding Versions.Versions}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Extended"
+                      HeadersVisibility="Column" GridLinesVisibility="None" SelectionChanged="OnVersionsSelectionChanged">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="{l:Tr 'Modificado'}" Binding="{Binding ModifiedText}" Width="160" x:DataType="vm:VersionRow" />
+                <DataGridTextColumn Header="{l:Tr 'Tamanho'}" Binding="{Binding SizeText}" Width="100" x:DataType="vm:VersionRow" />
+                <DataGridTextColumn Header="{l:Tr 'Situação'}" Binding="{Binding StateText}" Width="200" x:DataType="vm:VersionRow" />
+                <DataGridTextColumn Header="Version ID" Binding="{Binding VersionId}" Width="*" x:DataType="vm:VersionRow" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </DockPanel>
+        </Panel>
+      </TabItem>
+      <TabItem Header="Log">
+        <ListBox ItemsSource="{Binding Log.Entries}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:LogEntry">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <TextBlock Text="{Binding TimeText}" Opacity="0.6" FontFamily="Consolas,monospace" />
+                <TextBlock Text="{Binding LevelText}" Width="36" />
+                <TextBlock Text="{Binding Message}" />
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </TabItem>
+    </TabControl>
+
+    <!-- Barra de status -->
+    <Border Grid.Row="4" Padding="8,4">
+      <StackPanel Orientation="Horizontal" Spacing="16">
+        <TextBlock Text="{Binding Explorer.StatusText}" />
+        <ProgressBar IsIndeterminate="True" IsVisible="{Binding Explorer.IsLoading}" Width="120" />
+        <TextBlock Text="{Binding Transfers.Summary}" Opacity="0.7" IsVisible="{Binding Transfers.IsBusy}" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

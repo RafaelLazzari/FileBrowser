@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\FileBrowser.Core\FileBrowser.Core.csproj" />
+    <PackageReference Include="AWSSDK.S3" />
+    <PackageReference Include="AWSSDK.SecurityToken" />
+    <!-- Carregados pelo SDK por reflexão para perfis SSO (IAM Identity Center) do ~/.aws/config -->
+    <PackageReference Include="AWSSDK.SSO" />
+    <PackageReference Include="AWSSDK.SSOOIDC" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="FileBrowser.Providers.S3.Tests" />
+  </ItemGroup>
+</Project>

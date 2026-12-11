@@ -1,0 +1,7 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FileBrowser.Presentation.ViewModels"
+             x:Class="FileBrowser.App.Views.Dialogs.MessageView"
+             x:DataType="vm:MessageViewModel" MaxWidth="560" MinWidth="360">
+  <SelectableTextBlock Text="{Binding Message}" TextWrapping="Wrap" />
+</UserControl>

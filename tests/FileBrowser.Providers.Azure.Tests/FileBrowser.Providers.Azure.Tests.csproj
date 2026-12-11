@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Integração: Azurite via Testcontainers, ou um Azurite já em execução (FILEBROWSER_AZURITE_CONNECTION). Sem os dois, são pulados. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FileBrowser.Testing\FileBrowser.Testing.csproj" />
+    <ProjectReference Include="..\..\src\FileBrowser.Providers.Azure\FileBrowser.Providers.Azure.csproj" />
+    <ProjectReference Include="..\..\src\FileBrowser.Providers.InMemory\FileBrowser.Providers.InMemory.csproj" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="Testcontainers.Azurite" />
+  </ItemGroup>
+</Project>

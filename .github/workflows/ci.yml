@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    name: build e testes (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # Linux roda também os testes de integração com MinIO (Docker disponível no runner).
+        # Windows valida build e testes de UI headless na plataforma principal; os testes de MinIO são pulados lá.
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+      FILEBROWSER_REQUIRE_DOCKER: ${{ matrix.os == 'ubuntu-latest' && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore -c Release
+
+      - name: Test
+        run: dotnet test --no-build -c Release --report-trx --results-directory TestResults
+
+      - name: Publicar resultados e screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ matrix.os }}
+          path: |
+            TestResults/**
+            tests/FileBrowser.App.Tests/bin/Release/net10.0/screenshots/**
+            tests/FileBrowser.App.Tests/bin/Release/net10.0/datagrid-50k.txt

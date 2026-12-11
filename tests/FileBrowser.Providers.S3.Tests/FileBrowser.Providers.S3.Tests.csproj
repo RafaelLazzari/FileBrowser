@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Testes de integração: sobem um MinIO via Testcontainers. Sem Docker, os testes são pulados (Skipped). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FileBrowser.Testing\FileBrowser.Testing.csproj" />
+    <ProjectReference Include="..\..\src\FileBrowser.Providers.S3\FileBrowser.Providers.S3.csproj" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="Testcontainers.Minio" />
+  </ItemGroup>
+</Project>

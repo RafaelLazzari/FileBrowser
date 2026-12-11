@@ -1,0 +1,35 @@
+<Project>
+  <ItemGroup>
+    <!-- UI -->
+    <PackageVersion Include="Avalonia" Version="12.2.1" />
+    <PackageVersion Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageVersion Include="Avalonia.Headless" Version="12.2.1" />
+    <PackageVersion Include="Avalonia.Skia" Version="12.2.1" />
+    <!-- MIT. O TreeDataGrid 12.x é comercial (AvaloniaUI.Licensing): ver docs/03-fase0-decisoes.md -->
+    <PackageVersion Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
+    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+
+    <!-- Provedores -->
+    <PackageVersion Include="AWSSDK.S3" Version="4.1.4.3" />
+    <!-- AssumeRole/MFA (STS) e perfis SSO do ~/.aws/config -->
+    <PackageVersion Include="AWSSDK.SecurityToken" Version="4.1.3.3" />
+    <PackageVersion Include="AWSSDK.SSO" Version="4.1.0.7" />
+    <PackageVersion Include="AWSSDK.SSOOIDC" Version="4.1.0.7" />
+    <PackageVersion Include="Azure.Storage.Blobs" Version="12.30.2" />
+    <PackageVersion Include="Azure.Identity" Version="1.21.0" />
+
+    <!-- Infraestrutura (linha 10.x para acompanhar o runtime .NET 10 LTS) -->
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+    <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="10.0.16" />
+    <PackageVersion Include="Velopack" Version="1.2.161" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+
+    <!-- Testes -->
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <PackageVersion Include="xunit.v3.extensibility.core" Version="4.0.4" />
+    <PackageVersion Include="xunit.v3.assert" Version="4.0.4" />
+    <PackageVersion Include="Testcontainers.Minio" Version="4.15.0" />
+    <PackageVersion Include="Testcontainers.Azurite" Version="4.15.0" />
+  </ItemGroup>
+</Project>

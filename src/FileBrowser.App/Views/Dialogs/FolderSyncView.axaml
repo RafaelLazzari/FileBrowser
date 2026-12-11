@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FileBrowser.Presentation.ViewModels"
+             x:Class="FileBrowser.App.Views.Dialogs.FolderSyncView"
+             x:DataType="vm:FolderSyncViewModel" Width="900" Height="600">
+  <DockPanel>
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="130,*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="6">
+      <TextBlock Text="Pasta local" VerticalAlignment="Center" />
+      <TextBox Grid.Column="1" Text="{Binding LocalFolder}" PlaceholderText="C:\pasta\para\sincronizar" />
+      <Button Grid.Column="2" Content="Escolher…" Command="{Binding BrowseCommand}" />
+      <TextBlock Grid.Row="1" Text="No bucket" VerticalAlignment="Center" />
+      <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding RemoteText}" FontWeight="SemiBold" VerticalAlignment="Center" />
+      <TextBlock Grid.Row="2" Text="Direção" VerticalAlignment="Center" />
+      <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="8">
+        <ComboBox ItemsSource="{x:Static vm:FolderSyncViewModel.Directions}" SelectedItem="{Binding Direction}" Width="280" />
+        <TextBlock Text="Comparar por" VerticalAlignment="Center" />
+        <ComboBox ItemsSource="{x:Static vm:FolderSyncViewModel.Compares}" SelectedItem="{Binding Compare}" Width="160" />
+      </StackPanel>
+      <TextBlock Grid.Row="3" Text="Filtros" VerticalAlignment="Center" />
+      <Grid Grid.Row="3" Grid.Column="1" ColumnDefinitions="*,*" ColumnSpacing="8">
+        <TextBox Text="{Binding IncludeFilter}" PlaceholderText="Incluir: *.jpg; docs/**" />
+        <TextBox Grid.Column="1" Text="{Binding ExcludeFilter}" PlaceholderText="Excluir: *.tmp; **/node_modules/**" />
+      </Grid>
+      <CheckBox Grid.Row="4" Grid.Column="1" IsChecked="{Binding DeleteExtra}"
+                Content="Espelhar: apagar no destino o que não existe na origem (pede confirmação)" />
+    </Grid>
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,10,0,0">
+      <Button Content="Analisar" Classes="accent" Command="{Binding AnalyzeCommand}" />
+      <TextBlock Text="{Binding Status}" VerticalAlignment="Center" TextWrapping="Wrap" Opacity="0.8" />
+    </StackPanel>
+    <DataGrid ItemsSource="{Binding Actions}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="None" Margin="0,8,0,0">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Ação" Binding="{Binding KindText}" Width="140" x:DataType="vm:SyncActionRow" />
+        <DataGridTextColumn Header="Arquivo" Binding="{Binding Path}" Width="*" x:DataType="vm:SyncActionRow" />
+        <DataGridTextColumn Header="Local" Binding="{Binding LocalText}" Width="200" x:DataType="vm:SyncActionRow" />
+        <DataGridTextColumn Header="Bucket" Binding="{Binding RemoteText}" Width="200" x:DataType="vm:SyncActionRow" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</UserControl>

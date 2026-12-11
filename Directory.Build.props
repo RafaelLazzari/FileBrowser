@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- NU1507: máquinas com mais de um feed NuGet configurado; mantém como aviso, não como erro -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1507</WarningsNotAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <!-- CA1707: nomes de teste usam underscore; CA1848/CA1873: logging de alto desempenho fica para depois do spike -->
+    <NoWarn>$(NoWarn);CA1707;CA1848;CA1873</NoWarn>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <Company>FileBrowser</Company>
+    <Product>FileBrowser</Product>
+  </PropertyGroup>
+</Project>

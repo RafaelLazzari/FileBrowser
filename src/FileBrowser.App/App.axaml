@@ -1,0 +1,40 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FileBrowser.Presentation.ViewModels"
+             xmlns:dialogs="using:FileBrowser.App.Views.Dialogs"
+             x:Class="FileBrowser.App.App"
+             RequestedThemeVariant="Default">
+  <Application.Resources>
+    <!-- Ícones: Material Design Icons (Pictogrammers), licença Apache 2.0 -->
+    <StreamGeometry x:Key="IconFolder">M10,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V8C22,6.89 21.1,6 20,6H12L10,4Z</StreamGeometry>
+    <StreamGeometry x:Key="IconFile">M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M13,9V3.5L18.5,9H13Z</StreamGeometry>
+    <StreamGeometry x:Key="IconContainer">M12,3C7.58,3 4,4.79 4,7C4,9.21 7.58,11 12,11C16.42,11 20,9.21 20,7C20,4.79 16.42,3 12,3M4,9V12C4,14.21 7.58,16 12,16C16.42,16 20,14.21 20,12V9C20,11.21 16.42,13 12,13C7.58,13 4,11.21 4,9M4,14V17C4,19.21 7.58,21 12,21C16.42,21 20,19.21 20,17V14C20,16.21 16.42,18 12,18C7.58,18 4,16.21 4,14Z</StreamGeometry>
+    <StreamGeometry x:Key="IconAccount">M6.5,20Q4.22,20 2.61,18.43Q1,16.85 1,14.58Q1,12.63 2.17,11.1Q3.35,9.57 5.25,9.15Q5.88,6.85 7.75,5.43Q9.63,4 12,4Q14.93,4 16.96,6.04Q19,8.07 19,11Q20.73,11.2 21.86,12.5Q23,13.78 23,15.5Q23,17.38 21.69,18.69Q20.38,20 18.5,20Z</StreamGeometry>
+    <SolidColorBrush x:Key="FolderBrush" Color="#E8A33D" />
+    <SolidColorBrush x:Key="FileBrush" Color="#7A869A" />
+    <SolidColorBrush x:Key="ContainerBrush" Color="#3B82C4" />
+  </Application.Resources>
+
+  <!-- Conteúdo dos diálogos genéricos (DialogWindow), escolhido pelo tipo do ViewModel -->
+  <Application.DataTemplates>
+    <DataTemplate DataType="vm:TransferRequestViewModel"><dialogs:TransferRequestView /></DataTemplate>
+    <DataTemplate DataType="vm:OptionsViewModel"><dialogs:OptionsView /></DataTemplate>
+    <DataTemplate DataType="vm:IncompleteUploadsViewModel"><dialogs:IncompleteUploadsView /></DataTemplate>
+    <DataTemplate DataType="vm:ShareUrlsViewModel"><dialogs:ShareUrlsView /></DataTemplate>
+    <DataTemplate DataType="vm:StorageClassDialogViewModel"><dialogs:StorageClassView /></DataTemplate>
+    <DataTemplate DataType="vm:EncryptionDialogViewModel"><dialogs:EncryptionView /></DataTemplate>
+    <DataTemplate DataType="vm:RestoreDialogViewModel"><dialogs:RestoreView /></DataTemplate>
+    <DataTemplate DataType="vm:ContainerConfigurationViewModel"><dialogs:ContainerConfigurationView /></DataTemplate>
+    <DataTemplate DataType="vm:SearchViewModel"><dialogs:SearchView /></DataTemplate>
+    <DataTemplate DataType="vm:FolderSyncViewModel"><dialogs:FolderSyncView /></DataTemplate>
+    <DataTemplate DataType="vm:ShortcutsViewModel"><dialogs:ShortcutsView /></DataTemplate>
+    <DataTemplate DataType="vm:MessageViewModel"><dialogs:MessageView /></DataTemplate>
+  </Application.DataTemplates>
+
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <Style Selector="SelectableTextBlock.error"><Setter Property="Foreground" Value="IndianRed" /></Style>
+    <Style Selector="SelectableTextBlock.empty"><Setter Property="Opacity" Value="0.55" /></Style>
+  </Application.Styles>
+</Application>

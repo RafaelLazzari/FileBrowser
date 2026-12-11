@@ -1,0 +1,11 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FileBrowser.Presentation.ViewModels"
+             x:Class="FileBrowser.App.Views.Dialogs.StorageClassView"
+             x:DataType="vm:StorageClassDialogViewModel" Width="520">
+  <StackPanel Spacing="8">
+    <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" />
+    <TextBlock Text="Nova classe" Opacity="0.8" />
+    <ComboBox ItemsSource="{Binding Tiers}" SelectedItem="{Binding SelectedTier}" HorizontalAlignment="Stretch" />
+  </StackPanel>
+</UserControl>

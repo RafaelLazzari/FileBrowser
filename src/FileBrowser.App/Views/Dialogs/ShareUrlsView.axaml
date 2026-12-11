@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FileBrowser.Presentation.ViewModels"
+             x:Class="FileBrowser.App.Views.Dialogs.ShareUrlsView"
+             x:DataType="vm:ShareUrlsViewModel" Width="820" Height="460">
+  <DockPanel>
+    <StackPanel DockPanel.Dock="Top" Spacing="6">
+      <TextBlock Text="{Binding Summary}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <TextBlock Text="Válida por" VerticalAlignment="Center" />
+        <NumericUpDown Value="{Binding Amount}" Minimum="1" Maximum="10080" FormatString="0" Width="130" />
+        <ComboBox ItemsSource="{x:Static vm:ShareUrlsViewModel.Units}" SelectedItem="{Binding Unit}" Width="110" />
+        <CheckBox Content="Permitir envio (PUT) em vez de download" IsChecked="{Binding AllowUpload}" />
+        <Button Content="Gerar" Classes="accent" Command="{Binding GenerateCommand}" />
+      </StackPanel>
+      <TextBlock Text="{Binding Error}" Foreground="IndianRed" TextWrapping="Wrap" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <TextBlock Text="{Binding ExpiresText}" Opacity="0.7" TextWrapping="Wrap" />
+    </StackPanel>
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+      <Button Content="Copiar todas" Command="{Binding CopyAllCommand}" />
+      <Button Content="Exportar CSV…" Command="{Binding ExportCommand}" />
+    </StackPanel>
+    <DataGrid ItemsSource="{Binding Urls}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" Margin="0,8,0,0">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Arquivo" Binding="{Binding Key}" Width="220" x:DataType="vm:ShareUrlRow" />
+        <DataGridTemplateColumn Header="URL" Width="*">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate x:DataType="vm:ShareUrlRow">
+              <Grid ColumnDefinitions="*,Auto" Margin="4,0">
+                <TextBlock Text="{Binding Url}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" ToolTip.Tip="{Binding Url}" />
+                <Button Grid.Column="1" Classes="tool" Content="Copiar" Command="{Binding $parent[UserControl].((vm:ShareUrlsViewModel)DataContext).CopyOneCommand}" CommandParameter="{Binding}" />
+              </Grid>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</UserControl>

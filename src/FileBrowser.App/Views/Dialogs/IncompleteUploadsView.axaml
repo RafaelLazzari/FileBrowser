@@ -1,0 +1,21 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FileBrowser.Presentation.ViewModels"
+             x:Class="FileBrowser.App.Views.Dialogs.IncompleteUploadsView"
+             x:DataType="vm:IncompleteUploadsViewModel" Width="760" Height="420">
+  <DockPanel>
+    <TextBlock DockPanel.Dock="Top" Text="{Binding Status}" TextWrapping="Wrap" Margin="0,0,0,10" />
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,10,0,0">
+      <Button Content="Descartar selecionados" Command="{Binding AbortSelectedCommand}" />
+      <Button Content="Descartar todos" Command="{Binding AbortAllCommand}" />
+      <Button Content="Atualizar" Command="{Binding LoadCommand}" />
+    </StackPanel>
+    <DataGrid x:Name="Grid" ItemsSource="{Binding Items}" AutoGenerateColumns="False" IsReadOnly="True"
+              SelectionMode="Extended" SelectionChanged="OnSelectionChanged" HeadersVisibility="Column">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Chave" Binding="{Binding Key}" Width="*" x:DataType="vm:IncompleteUploadRow" />
+        <DataGridTextColumn Header="Iniciado em" Binding="{Binding InitiatedText}" Width="150" x:DataType="vm:IncompleteUploadRow" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</UserControl>

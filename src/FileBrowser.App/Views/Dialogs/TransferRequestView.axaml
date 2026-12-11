@@ -1,0 +1,21 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FileBrowser.Presentation.ViewModels"
+             x:Class="FileBrowser.App.Views.Dialogs.TransferRequestView"
+             x:DataType="vm:TransferRequestViewModel" Width="560">
+  <StackPanel Spacing="6">
+    <SelectableTextBlock Text="{Binding Summary}" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,0,0,8" />
+    <Border IsVisible="{Binding HasConflicts}" Background="#22FF9800" CornerRadius="4" Padding="10,6" Margin="0,0,0,6">
+      <TextBlock Text="{Binding ConflictText}" TextWrapping="Wrap" />
+    </Border>
+    <TextBlock Text="Se o destino já existir" Opacity="0.8" />
+    <ComboBox ItemsSource="{x:Static vm:TransferRequestViewModel.ConflictOptions}"
+              SelectedItem="{Binding SelectedConflict}" HorizontalAlignment="Stretch" />
+    <TextBlock Text="Incluir somente (opcional)" Opacity="0.8" Margin="0,8,0,0" />
+    <TextBox Text="{Binding IncludeFilter}" PlaceholderText="ex.: *.jpg; *.png; relatorios/*" />
+    <TextBlock Text="Excluir (opcional)" Opacity="0.8" Margin="0,8,0,0" />
+    <TextBox Text="{Binding ExcludeFilter}" PlaceholderText="ex.: *.tmp; **/node_modules/**" />
+    <TextBlock Text="Padrões separados por ';'. Sem '/', valem para o nome do arquivo em qualquer pasta; '**' atravessa pastas."
+               FontSize="12" Opacity="0.6" TextWrapping="Wrap" />
+  </StackPanel>
+</UserControl>

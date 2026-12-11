@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>FileBrowser</AssemblyName>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <Version Condition="'$(Version)' == ''">0.1.0</Version>
+    <!-- Onde o app instalado procura atualizações: URL de um repositório do GitHub (releases) ou de uma pasta web com os
+         arquivos gerados pelo vpk. Vazio = atualização automática desligada. Ex.: -p:FileBrowserUpdateUrl=https://github.com/org/repo -->
+    <FileBrowserUpdateUrl Condition="'$(FileBrowserUpdateUrl)' == ''"></FileBrowserUpdateUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="UpdateUrl" Value="$(FileBrowserUpdateUrl)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Velopack" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FileBrowser.Presentation\FileBrowser.Presentation.csproj" />
+    <ProjectReference Include="..\FileBrowser.Infrastructure\FileBrowser.Infrastructure.csproj" />
+    <ProjectReference Include="..\FileBrowser.Providers.InMemory\FileBrowser.Providers.InMemory.csproj" />
+    <ProjectReference Include="..\FileBrowser.Providers.S3\FileBrowser.Providers.S3.csproj" />
+    <ProjectReference Include="..\FileBrowser.Providers.Azure\FileBrowser.Providers.Azure.csproj" />
+  </ItemGroup>
+</Project>

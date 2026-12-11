@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\FileBrowser.Infrastructure\FileBrowser.Infrastructure.csproj" />
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+</Project>

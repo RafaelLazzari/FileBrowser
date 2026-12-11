@@ -1,0 +1,114 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:FileBrowser.Presentation.ViewModels"
+        x:Class="FileBrowser.App.Views.AccountDialog"
+        x:DataType="vm:AccountEditorViewModel"
+        Title="{Binding Title}"
+        Width="540" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner">
+
+  <Window.Styles>
+    <Style Selector="TextBlock.label">
+      <Setter Property="Margin" Value="0,8,0,4" />
+      <Setter Property="Opacity" Value="0.8" />
+    </Style>
+    <Style Selector="TextBlock.hint">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Opacity" Value="0.6" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Margin" Value="0,2,0,0" />
+    </Style>
+  </Window.Styles>
+
+  <StackPanel Margin="20">
+    <TextBlock Classes="label" Text="Tipo de conta" Margin="0,0,0,4" />
+    <ComboBox ItemsSource="{x:Static vm:AccountEditorViewModel.AccountTypes}"
+              SelectedItem="{Binding SelectedType}"
+              HorizontalAlignment="Stretch" />
+
+    <TextBlock Classes="label" Text="Nome da conta" />
+    <TextBox x:Name="NameBox" Text="{Binding Name}" />
+
+    <StackPanel IsVisible="{Binding ShowEndpoint}">
+      <TextBlock Classes="label" Text="Endpoint" />
+      <TextBox Text="{Binding Endpoint}" />
+      <TextBlock Classes="hint" Text="Ex.: https://s3.wasabisys.com, http://localhost:9000" />
+      <CheckBox Content="Endereçamento por caminho (path-style)" IsChecked="{Binding PathStyle}" Margin="0,6,0,0" />
+    </StackPanel>
+
+    <StackPanel IsVisible="{Binding ShowRegion}">
+      <TextBlock Classes="label" Text="Região" />
+      <TextBox Text="{Binding Region}" />
+      <TextBlock Classes="hint" Text="Ex.: us-east-1, sa-east-1. Para S3 compatível, normalmente us-east-1." />
+    </StackPanel>
+
+    <StackPanel IsVisible="{Binding ShowAzureAccount}">
+      <TextBlock Classes="label" Text="Nome da conta de armazenamento" />
+      <TextBox Text="{Binding AzureAccountName}" PlaceholderText="minhaconta" />
+    </StackPanel>
+    <StackPanel IsVisible="{Binding ShowAzureEndpoint}">
+      <TextBlock Classes="label" Text="URL do serviço Blob (opcional)" />
+      <TextBox Text="{Binding Endpoint}" PlaceholderText="https://minhaconta.blob.core.windows.net" />
+      <TextBlock Classes="hint" Text="Vazio = https://{conta}.blob.core.windows.net. Informe para nuvens soberanas, domínio personalizado ou Azurite." />
+    </StackPanel>
+    <StackPanel IsVisible="{Binding ShowAzureSecret}">
+      <TextBlock Classes="label" Text="{Binding AzureSecretLabel}" />
+      <TextBox Text="{Binding SecretAccessKey}" PasswordChar="•" />
+      <TextBlock Classes="hint" Text="{Binding AzureSecretHint}" />
+      <TextBlock Classes="hint" IsVisible="{Binding IsEditing}" Text="Deixe em branco para manter o segredo já salvo." />
+      <TextBlock Classes="hint" Text="O segredo é cifrado com a proteção de dados do Windows (DPAPI) e só pode ser lido pelo seu usuário." />
+    </StackPanel>
+    <StackPanel IsVisible="{Binding ShowTenant}">
+      <TextBlock Classes="label" Text="Locatário (tenant ID, opcional)" />
+      <TextBox Text="{Binding TenantId}" PlaceholderText="00000000-0000-0000-0000-000000000000 ou contoso.onmicrosoft.com" />
+      <TextBlock Classes="hint" Text="Usa um login já feito (Azure CLI, Visual Studio, PowerShell) ou abre o navegador. A conta precisa de um papel como Colaborador de Dados de Blob de Armazenamento." />
+    </StackPanel>
+
+    <StackPanel IsVisible="{Binding ShowAccessKey}">
+      <TextBlock Classes="label" Text="Access Key ID" />
+      <TextBox Text="{Binding AccessKeyId}" />
+      <TextBlock Classes="label" Text="Secret Access Key" />
+      <TextBox Text="{Binding SecretAccessKey}" PasswordChar="•" />
+      <TextBlock Classes="hint" IsVisible="{Binding IsEditing}" Text="Deixe em branco para manter o segredo já salvo." />
+      <TextBlock Classes="hint" Text="O segredo é cifrado com a proteção de dados do Windows (DPAPI) e só pode ser lido pelo seu usuário." />
+    </StackPanel>
+
+    <StackPanel IsVisible="{Binding ShowProfile}">
+      <TextBlock Classes="label" Text="Perfil" />
+      <TextBox Text="{Binding ProfileName}" />
+      <TextBlock Classes="hint" Text="Perfil do ~/.aws/credentials ou ~/.aws/config (o mesmo usado pelo AWS CLI). Perfis SSO (IAM Identity Center) abrem o login no navegador quando o token expira." />
+    </StackPanel>
+
+    <Expander Header="Assumir papel (AssumeRole / MFA) — opcional" IsVisible="{Binding ShowAssumeRole}" Margin="0,10,0,0" HorizontalAlignment="Stretch">
+      <StackPanel>
+        <TextBlock Classes="label" Text="ARN do papel" Margin="0,0,0,4" />
+        <TextBox Text="{Binding RoleArn}" PlaceholderText="arn:aws:iam::123456789012:role/NomeDoPapel" />
+        <TextBlock Classes="label" Text="External ID (se exigido)" />
+        <TextBox Text="{Binding ExternalId}" />
+        <TextBlock Classes="label" Text="Dispositivo MFA (se exigido)" />
+        <TextBox Text="{Binding MfaSerial}" PlaceholderText="arn:aws:iam::123456789012:mfa/usuario" />
+        <TextBlock Classes="hint" Text="O papel é assumido com as credenciais acima. Com MFA, o código de 6 dígitos é pedido ao conectar e a cada hora." />
+      </StackPanel>
+    </Expander>
+
+    <TextBlock Classes="label" Text="Buckets / containers (opcional)" />
+    <TextBox Text="{Binding Buckets}" AcceptsReturn="True" TextWrapping="NoWrap" Height="64"
+             PlaceholderText="um por linha" />
+    <TextBlock Classes="hint" Text="Buckets ou containers que já existem, para credenciais sem permissão de listar todos (no S3, s3:ListAllMyBuckets; no Azure, SAS de um só container). Cada um é verificado ao salvar." />
+
+    <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,16,0,0">
+      <Button Content="Testar conexão" Command="{Binding TestConnectionCommand}" />
+      <ProgressBar IsIndeterminate="True" Width="80" IsVisible="{Binding IsTesting}" VerticalAlignment="Center" />
+    </StackPanel>
+    <SelectableTextBlock Text="{Binding TestResult}" IsVisible="{Binding TestOk}" Foreground="SeaGreen" TextWrapping="Wrap" Margin="0,6,0,0" />
+    <SelectableTextBlock Text="{Binding TestResult}" IsVisible="{Binding TestWarning}" Foreground="DarkOrange" TextWrapping="Wrap" Margin="0,6,0,0" />
+    <SelectableTextBlock Text="{Binding TestResult}" IsVisible="{Binding TestFailed}" Foreground="IndianRed" TextWrapping="Wrap" Margin="0,6,0,0" />
+
+    <TextBlock x:Name="ErrorText" Foreground="IndianRed" TextWrapping="Wrap" Margin="0,10,0,0" IsVisible="False" />
+
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" Margin="0,20,0,0">
+      <Button Content="Salvar" IsDefault="True" MinWidth="90" HorizontalContentAlignment="Center" Click="OnSaveClick" />
+      <Button Content="Cancelar" IsCancel="True" MinWidth="90" HorizontalContentAlignment="Center" Click="OnCancelClick" />
+    </StackPanel>
+  </StackPanel>
+</Window>

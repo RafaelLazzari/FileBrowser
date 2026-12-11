@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FileBrowser.Presentation.ViewModels"
+             x:Class="FileBrowser.App.Views.Dialogs.ShortcutsView"
+             x:DataType="vm:ShortcutsViewModel" Width="560">
+  <ItemsControl ItemsSource="{Binding Shortcuts}">
+    <ItemsControl.ItemTemplate>
+      <DataTemplate x:DataType="vm:ShortcutRow">
+        <Grid ColumnDefinitions="170,*" Margin="0,3">
+          <Border Background="#22888888" CornerRadius="3" Padding="6,2" HorizontalAlignment="Left">
+            <TextBlock Text="{Binding Keys}" FontFamily="Cascadia Mono,Consolas,monospace" FontSize="12" />
+          </Border>
+          <TextBlock Grid.Column="1" Text="{Binding Action}" TextWrapping="Wrap" VerticalAlignment="Center" />
+        </Grid>
+      </DataTemplate>
+    </ItemsControl.ItemTemplate>
+  </ItemsControl>
+</UserControl>

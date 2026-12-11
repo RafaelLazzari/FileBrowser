@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Persistência local (SQLite), cofre de segredos e caminhos de dados do app. -->
+  <ItemGroup>
+    <ProjectReference Include="..\FileBrowser.Core\FileBrowser.Core.csproj" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" />
+  </ItemGroup>
+</Project>

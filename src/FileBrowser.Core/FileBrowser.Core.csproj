@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Domínio e contratos. NÃO pode depender de SDK de nuvem nem de UI. -->
+  <PropertyGroup>
+    <RootNamespace>FileBrowser.Core</RootNamespace>
+  </PropertyGroup>
+</Project>

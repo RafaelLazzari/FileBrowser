@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- ViewModels sem dependência do Avalonia: testáveis com xUnit puro e reaproveitáveis em outra UI. -->
+  <ItemGroup>
+    <ProjectReference Include="..\FileBrowser.Core\FileBrowser.Core.csproj" />
+    <!-- Editor de conta S3 usa as chaves de configuração do provedor (S3AccountSettings). -->
+    <ProjectReference Include="..\FileBrowser.Providers.S3\FileBrowser.Providers.S3.csproj" />
+    <ProjectReference Include="..\FileBrowser.Providers.Azure\FileBrowser.Providers.Azure.csproj" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+  </ItemGroup>
+</Project>

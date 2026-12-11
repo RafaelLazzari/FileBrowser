@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FileBrowser.Presentation.ViewModels"
+             x:Class="FileBrowser.App.Views.Dialogs.EncryptionView"
+             x:DataType="vm:EncryptionDialogViewModel" Width="520">
+  <StackPanel Spacing="8">
+    <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" />
+    <TextBlock Text="Criptografia no servidor" Opacity="0.8" />
+    <ComboBox ItemsSource="{Binding Options}" SelectedItem="{Binding Algorithm}" HorizontalAlignment="Stretch" />
+    <TextBlock Text="Chave KMS (ARN, id ou alias — vazio usa a chave aws/s3)" Opacity="0.8" IsVisible="{Binding NeedsKey}" />
+    <TextBox Text="{Binding KeyId}" PlaceholderText="ex.: alias/minha-chave" IsVisible="{Binding NeedsKey}" />
+  </StackPanel>
+</UserControl>

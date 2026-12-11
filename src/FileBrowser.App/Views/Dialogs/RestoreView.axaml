@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FileBrowser.Presentation.ViewModels"
+             x:Class="FileBrowser.App.Views.Dialogs.RestoreView"
+             x:DataType="vm:RestoreDialogViewModel" Width="560">
+  <StackPanel Spacing="8">
+    <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" />
+    <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto" RowSpacing="8">
+      <TextBlock Text="Dias disponível" VerticalAlignment="Center" />
+      <NumericUpDown Grid.Column="1" Value="{Binding Days}" Minimum="1" Maximum="365" FormatString="0" />
+      <TextBlock Grid.Row="1" Text="Velocidade (custo)" VerticalAlignment="Center" />
+      <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{x:Static vm:RestoreDialogViewModel.Priorities}" SelectedItem="{Binding Priority}" HorizontalAlignment="Stretch" />
+    </Grid>
+    <TextBlock Text="O andamento aparece nas Propriedades do arquivo (x-amz-restore)." Opacity="0.6" FontSize="12" />
+  </StackPanel>
+</UserControl>

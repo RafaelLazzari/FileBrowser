@@ -1,0 +1,47 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FileBrowser.Presentation.ViewModels"
+             xmlns:local="using:FileBrowser.App.Views"
+             x:Class="FileBrowser.App.Views.Dialogs.SearchView"
+             x:DataType="vm:SearchViewModel" Width="900" Height="580">
+  <DockPanel>
+    <StackPanel DockPanel.Dock="Top" Spacing="6">
+      <TextBlock><Run Text="Em " /><Run Text="{Binding Scope}" FontWeight="SemiBold" /><Run Text=" e subpastas" /></TextBlock>
+      <Grid ColumnDefinitions="Auto,*,Auto,120,Auto,120" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="6">
+        <TextBlock Text="Nome" VerticalAlignment="Center" />
+        <TextBox Grid.Column="1" Text="{Binding NamePattern}" PlaceholderText="texto contido no nome, ou padrão: *.pdf, relatorio-202?-*" />
+        <TextBlock Grid.Column="2" Text="Tamanho (MiB) de" VerticalAlignment="Center" />
+        <NumericUpDown Grid.Column="3" Value="{Binding MinSizeMiB}" Minimum="0" FormatString="0.##" />
+        <TextBlock Grid.Column="4" Text="até" VerticalAlignment="Center" />
+        <NumericUpDown Grid.Column="5" Value="{Binding MaxSizeMiB}" Minimum="0" FormatString="0.##" />
+        <TextBlock Grid.Row="1" Text="Modificado" VerticalAlignment="Center" />
+        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="6">
+          <TextBlock Text="de" VerticalAlignment="Center" />
+          <CalendarDatePicker SelectedDate="{Binding ModifiedAfter, Converter={x:Static local:DateConverter.Instance}}" Width="140" />
+          <TextBlock Text="até" VerticalAlignment="Center" />
+          <CalendarDatePicker SelectedDate="{Binding ModifiedBefore, Converter={x:Static local:DateConverter.Instance}}" Width="140" />
+        </StackPanel>
+        <TextBlock Grid.Row="1" Grid.Column="2" Text="Classe" VerticalAlignment="Center" HorizontalAlignment="Right" />
+        <ComboBox Grid.Row="1" Grid.Column="3" Grid.ColumnSpan="3" ItemsSource="{x:Static vm:SearchViewModel.StorageClasses}" SelectedItem="{Binding StorageClass}" HorizontalAlignment="Stretch" />
+      </Grid>
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Content="Buscar" Classes="accent" Command="{Binding SearchCommand}" IsDefault="True" />
+        <Button Content="Parar" Command="{Binding SearchCancelCommand}" />
+        <TextBlock Text="{Binding Status}" VerticalAlignment="Center" Opacity="0.75" />
+      </StackPanel>
+    </StackPanel>
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+      <Button Content="Ir para o item" Command="{Binding GoToItemCommand}" />
+      <Button Content="Exportar CSV…" Command="{Binding ExportCommand}" />
+    </StackPanel>
+    <DataGrid ItemsSource="{Binding Results}" SelectedItem="{Binding SelectedResult}" AutoGenerateColumns="False" IsReadOnly="True"
+              HeadersVisibility="Column" GridLinesVisibility="None" Margin="0,8,0,0" DoubleTapped="OnResultDoubleTapped">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Chave" Binding="{Binding Key}" Width="*" x:DataType="vm:SearchResultRow" />
+        <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="100" x:DataType="vm:SearchResultRow" />
+        <DataGridTextColumn Header="Modificado" Binding="{Binding ModifiedText}" Width="150" x:DataType="vm:SearchResultRow" />
+        <DataGridTextColumn Header="Classe" Binding="{Binding StorageClass}" Width="120" x:DataType="vm:SearchResultRow" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</UserControl>

@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FileBrowser.App/FileBrowser.App.csproj" />
+    <Project Path="src/FileBrowser.Core/FileBrowser.Core.csproj" />
+    <Project Path="src/FileBrowser.Infrastructure/FileBrowser.Infrastructure.csproj" />
+    <Project Path="src/FileBrowser.Presentation/FileBrowser.Presentation.csproj" />
+    <Project Path="src/FileBrowser.Providers.Azure/FileBrowser.Providers.Azure.csproj" />
+    <Project Path="src/FileBrowser.Providers.InMemory/FileBrowser.Providers.InMemory.csproj" />
+    <Project Path="src/FileBrowser.Providers.S3/FileBrowser.Providers.S3.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FileBrowser.App.Tests/FileBrowser.App.Tests.csproj" />
+    <Project Path="tests/FileBrowser.Core.Tests/FileBrowser.Core.Tests.csproj" />
+    <Project Path="tests/FileBrowser.Infrastructure.Tests/FileBrowser.Infrastructure.Tests.csproj" />
+    <Project Path="tests/FileBrowser.Presentation.Tests/FileBrowser.Presentation.Tests.csproj" />
+    <Project Path="tests/FileBrowser.Providers.Azure.Tests/FileBrowser.Providers.Azure.Tests.csproj" />
+    <Project Path="tests/FileBrowser.Providers.S3.Tests/FileBrowser.Providers.S3.Tests.csproj" />
+    <Project Path="tests/FileBrowser.Testing/FileBrowser.Testing.csproj" />
+  </Folder>
+</Solution>
