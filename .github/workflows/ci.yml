@@ -36,7 +36,7 @@ jobs:
         run: dotnet build --no-restore -c Release
 
       - name: Test
-        run: dotnet test --no-build -c Release --report-trx --results-directory TestResults
+        run: dotnet test --no-build -c Release --results-directory TestResults
 
       - name: Publicar resultados e screenshot
         if: always()
