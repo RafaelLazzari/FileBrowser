@@ -41,7 +41,8 @@ try {
     if ($LASTEXITCODE) { throw 'dotnet publish falhou' }
 
     dotnet vpk pack --packId FileBrowserApp --packVersion $Version --packTitle FileBrowser --packAuthors FileBrowser `
-        --packDir $publishDir --mainExe $mainExe --runtime $Runtime --outputDir $OutputDir
+        --packDir $publishDir --mainExe $mainExe --runtime $Runtime --outputDir $OutputDir `
+        --icon src/FileBrowser.App/Assets/filebrowser.ico
     if ($LASTEXITCODE) { throw 'vpk pack falhou' }
 
     Write-Host "Pacotes em $OutputDir"

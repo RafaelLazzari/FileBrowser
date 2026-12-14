@@ -2,6 +2,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <AssemblyName>FileBrowser</AssemblyName>
+    <ApplicationIcon>Assets\filebrowser.ico</ApplicationIcon>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <Version Condition="'$(Version)' == ''">0.1.0</Version>
@@ -12,6 +13,7 @@
 
   <ItemGroup>
     <AssemblyMetadata Include="UpdateUrl" Value="$(FileBrowserUpdateUrl)" />
+    <AvaloniaResource Include="Assets\**" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,3 +1,5 @@
+<img src="docs/img/icone.svg" width="96" alt="Ícone do FileBrowser">
+
 # FileBrowser
 
 [![Última versão](https://img.shields.io/github/v/release/RafaelLazzari/FileBrowser?label=vers%C3%A3o)](https://github.com/RafaelLazzari/FileBrowser/releases/latest)
@@ -221,6 +223,7 @@ tests/
   FileBrowser.Testing            testes de contrato que todo provedor precisa passar
   FileBrowser.*.Tests            testes de cada projeto, de integração e de interface
 build/package.ps1                empacotamento com Velopack
+build/gerar-icone.cs             gera o ícone (SVG e .ico): dotnet run build/gerar-icone.cs -- <pasta>
 ```
 
 Cada nuvem é um `IStorageProvider`. A interface e o motor de transferências só conhecem esse contrato: é por isso que

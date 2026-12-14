@@ -34,6 +34,8 @@
   <Application.Styles>
     <FluentTheme />
     <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <!-- Ícone do app em todas as janelas (gerado por build/gerar-icone.cs) -->
+    <Style Selector=":is(Window)"><Setter Property="Icon" Value="/Assets/filebrowser.ico" /></Style>
     <Style Selector="SelectableTextBlock.error"><Setter Property="Foreground" Value="IndianRed" /></Style>
     <Style Selector="SelectableTextBlock.empty"><Setter Property="Opacity" Value="0.55" /></Style>
   </Application.Styles>

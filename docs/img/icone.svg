@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>FileBrowser</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B8BF6"/><stop offset="1" stop-color="#1D4FD8"/></linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD45C"/><stop offset="1" stop-color="#F7AE1A"/></linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#tile)"/>
+  <path d="M52,96 A16,16 0 0 1 68,80 H110 A10,10 0 0 1 117,83 L130,96 H188 A16,16 0 0 1 204,112 V180 H52 Z" fill="#E8960C"/>
+  <rect x="40" y="122" width="176" height="88" rx="16" fill="#0B2A7A" fill-opacity="0.33"/>
+  <rect x="40" y="116" width="176" height="88" rx="16" fill="url(#front)"/>
+  <g fill="#FFFFFF">
+    <rect x="90" y="152" width="76" height="30" rx="15"/>
+    <circle cx="110" cy="158" r="17"/>
+    <circle cx="136" cy="151" r="24"/>
+  </g>
+</svg>
