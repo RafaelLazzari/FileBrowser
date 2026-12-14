@@ -4,6 +4,7 @@
 [![Downloads](https://img.shields.io/github/downloads/RafaelLazzari/FileBrowser/total?label=downloads)](https://github.com/RafaelLazzari/FileBrowser/releases)
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D6)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
 
 **Cliente desktop gratuito para Amazon S3, serviços compatíveis com S3 (MinIO, Wasabi, Ceph, Cloudflare R2…) e
 Azure Blob Storage.** Navegue pelos seus buckets e containers como no Explorer do Windows, envie e baixe arquivos
@@ -239,3 +240,8 @@ locais (contas, fila de transferências e configurações) ficam num banco **SQL
 ### Tecnologias
 .NET 10 · Avalonia 12 · CommunityToolkit.Mvvm · AWS SDK for .NET v4 · Azure SDK for .NET · SQLite · Velopack ·
 xUnit v3 · Testcontainers
+
+## Licença
+
+Distribuído sob a [licença MIT](LICENSE): você pode usar, copiar, modificar e redistribuir o FileBrowser, inclusive
+em projetos comerciais, desde que mantenha o aviso de copyright. O software é fornecido "como está", sem garantias.
